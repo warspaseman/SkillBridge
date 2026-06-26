@@ -1,0 +1,16 @@
+{
+  "name": "skillbridge-ai-proxy",
+  "version": "1.0.0",
+  "description": "Минимальный backend-прокси для AI-анализа портфолио SkillBridge Kazakhstan",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

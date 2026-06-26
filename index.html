@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SkillBridge Kazakhstan</title>
+<meta name="description" content="Платформа, которая помогает молодёжи Казахстана увидеть ценность своих цифровых навыков." />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#1A2333" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SkillBridge" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- React -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+<style>
+:root{
+  --ink: #1A2333;
+  --ink-2: #232E42;
+  --ink-3: #2E3B52;
+  --amber: #F2A93B;
+  --amber-deep: #D88E1F;
+  --mint: #3FB68A;
+  --coral: #E25C4A;
+  --canvas: #F7F5F0;
+  --canvas-2: #EFEBE2;
+  --paper: #FFFFFF;
+  --line: #E4E0D6;
+  --muted: #6B7280;
+  --muted-2: #9499A3;
+  --text-on-dark: #F7F5F0;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-1: 0 1px 2px rgba(26,35,51,0.06), 0 1px 1px rgba(26,35,51,0.04);
+  --shadow-2: 0 8px 24px rgba(26,35,51,0.10), 0 2px 6px rgba(26,35,51,0.06);
+  --shadow-3: 0 16px 48px rgba(26,35,51,0.18);
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family: var(--font-body);
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x:hidden;
+}
+#root{min-height:100vh;}
+h1,h2,h3,h4{font-family: var(--font-display); margin:0; letter-spacing:-0.01em;}
+p{margin:0;}
+button{font-family: var(--font-body); cursor:pointer;}
+a{color:inherit;}
+input,select,textarea{font-family: var(--font-body);}
+::selection{background: var(--amber); color: var(--ink);}
+
+/* Focus visibility */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline: 2px solid var(--amber-deep);
+  outline-offset: 2px;
+}
+
+/* Scrollbar minimal */
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--muted-2);border-radius:8px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+.sb-spin{animation: sb-rotate 0.9s linear infinite;}
+@keyframes sb-rotate{to{transform:rotate(360deg);}}
+@keyframes sb-rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+@keyframes sb-fade{from{opacity:0;} to{opacity:1;}}
+@keyframes sb-pulse-ring{
+  0%{transform:scale(0.9); opacity:0.5;}
+  70%{transform:scale(1.5); opacity:0;}
+  100%{transform:scale(1.5); opacity:0;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react" src="app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
